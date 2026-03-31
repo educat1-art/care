@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BMI</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #fff5f7;
+        }
+
+        .content-box {
+            max-width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            background: #ff6b9a;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* الدائرة */
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 20px auto;
+            background: conic-gradient(#ff6b9a 0deg, #eee 0deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .inner {
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .result-text {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2> BMI حاسبة </h2>
+
+    <div class="content-box">
+
+        <input type="number" id="weight" placeholder="الوزن (كجم)">
+        <br><br>
+
+        <input type="number" id="height" placeholder="الطول (سم)">
+        <br><br>
+
+        <button onclick="calculateBMI()">احسب</button>
+
+        <div class="circle" id="circle">
+            <div class="inner" id="bmiValue">0</div>
+        </div>
+
+        <div class="result-text" id="resultText"></div>
+
+    </div>
+
+    <script>
+        function calculateBMI() {
+            let w = document.getElementById("weight").value;
+            let h = document.getElementById("height").value;
+
+            // تحقق من القيم
+            if (w <= 0 || h <= 0) {
+                alert("❌ لا يمكن إدخال قيم سالبة أو صفر");
+                return;
+            }
+
+            h = h / 100;
+
+            let bmi = w / (h * h);
+            let result = "";
+            let color = "";
+
+            if (bmi < 18.5) {
+                result = "نقص وزن";
+                color = "#3498db";
+            } else if (bmi < 25) {
+                result = "وزن طبيعي";
+                color = "#2ecc71";
+            } else if (bmi < 30) {
+                result = "زيادة وزن";
+                color = "#f1c40f";
+            } else {
+                result = "سمنة";
+                color = "#e74c3c";
+            }
+
+            // تحديث الرقم
+            document.getElementById("bmiValue").innerText = bmi.toFixed(1);
+
+            // حساب زاوية الدائرة (حد أقصى 40)
+            let angle = (Math.min(bmi, 40) / 40) * 360;
+
+            document.getElementById("circle").style.background =
+                `conic-gradient(${color} ${angle}deg, #eee ${angle}deg)`;
+
+            document.getElementById("resultText").innerText = result;
+
+            // تخزين
+            localStorage.setItem("bmiResult", bmi.toFixed(1) + " - " + result);
+        }
+    </script>
+
+</body>
+
+</html>

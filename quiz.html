@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>التقييم المبدئي</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        button {
+            margin: 5px;
+        }
+
+        /* Popup */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 300px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>اختبار مبدئي لتكيس المبايض</h2>
+
+    <div class="content-box">
+
+        <div class="question">
+            <p>هل تعانين من عدم انتظام الدورة؟</p>
+            <button onclick="answer(this,1)">نعم</button>
+            <button onclick="answer(this,0)">لا</button>
+        </div>
+
+        <div class="question">
+            <p>هل لديك زيادة في نمو الشعر؟</p>
+            <button onclick="answer(this,1)">نعم</button>
+            <button onclick="answer(this,0)">لا</button>
+        </div>
+
+        <div class="question">
+            <p>هل تعانين من حب الشباب المزمن؟</p>
+            <button onclick="answer(this,1)">نعم</button>
+            <button onclick="answer(this,0)">لا</button>
+        </div>
+
+        <div class="question">
+            <p>هل لديك زيادة في الوزن؟</p>
+            <button onclick="answer(this,1)">نعم</button>
+            <button onclick="answer(this,0)">لا</button>
+        </div>
+
+        <br>
+        <button class="main-btn" onclick="showResult()">عرض النتيجة</button>
+
+    </div>
+
+    <button onclick="history.back()" class="back-btn">⬅ رجوع</button>
+
+    <!-- Popup -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <h2 id="resultText"></h2>
+            <p>
+                ⚠️ هذه نتيجة تقديرية فقط، التشخيص النهائي يتم عن طريق الطبيب المختص.
+            </p>
+            <button onclick="closePopup()">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+
+        function answer(btn, val) {
+            let questionBox = btn.parentElement; // يحدد السؤال فقط
+            let buttons = questionBox.querySelectorAll("button");
+
+            // تعطيل فقط أزرار هذا السؤال
+            buttons.forEach(b => b.disabled = true);
+
+            score += val;
+        }
+
+        function showResult() {
+            let text = "";
+
+            if (score >= 3) {
+                text = "⚠️ احتمالية مرتفعة";
+            } else if (score == 2) {
+                text = "⚡ احتمالية متوسطة";
+            } else {
+                text = "✅ احتمالية منخفضة";
+            }
+
+            document.getElementById("resultText").innerText = text;
+            document.getElementById("popup").style.display = "flex";
+
+            localStorage.setItem("quizResult", text);
+        }
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

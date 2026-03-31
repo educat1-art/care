@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأقسام</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1 class="title">استكشف المعلومات</h1>
+        <p class="subtitle">محتوى طبي موثوق ومنظم</p>
+
+        <div class="grid">
+
+            <div class="card-pro" onclick="go('what')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" alt="ماهو تكيس المبايض">
+                </div>
+                <h3>ماهو تكيس المبايض</h3>
+                <p>شرح علمي واضح</p>
+            </div>
+
+            <div class="card-pro" onclick="go('causes')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="الأسباب">
+                </div>
+                <h3>الأسباب</h3>
+                <p>العوامل المؤثرة</p>
+            </div>
+
+            <div class="card-pro" onclick="go('symptoms')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="الأعراض">
+                </div>
+                <h3>الأعراض</h3>
+                <p>علامات مهمة</p>
+            </div>
+
+            <div class="card-pro" onclick="go('prevention')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="الوقاية">
+                </div>
+                <h3>الوقاية</h3>
+                <p>حماية وصحة أفضل</p>
+            </div>
+
+            <div class="card-pro" onclick="go('treatment')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png" alt="العلاج">
+                </div>
+                <h3>العلاج</h3>
+                <p>خيارات طبية</p>
+            </div>
+
+            <div class="card-pro" onclick="go('diet')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="النظام الغذائي">
+                </div>
+                <h3>النظام الغذائي</h3>
+                <p>تغذية مناسبة</p>
+            </div>
+
+            <div class="card-pro" onclick="go('fertility')">
+                <div class="icon-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" alt="الحمل والخصوبة">
+                </div>
+                <h3>الحمل والخصوبة</h3>
+                <p>معلومات الإنجاب</p>
+            </div>
+
+        </div>
+
+        <button onclick="history.back()" class="back-btn">⬅ رجوع</button>
+
+    </div>
+
+    <script>
+        function go(topic) {
+            window.location.href = "content.html?topic=" + topic;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>المحتوى</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .content-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            line-height: 1.9;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            color: #ff6b9a;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-right: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <button onclick="history.back()" class="back-btn">⬅ رجوع</button>
+
+    <div class="content-box">
+        <h2 id="title"></h2>
+        <div id="content"></div>
+    </div>
+
+    <script>
+        const topic = new URLSearchParams(window.location.search).get("topic");
+
+        const data = {
+
+            what: {
+                title: "🧬 ماهو تكيس المبايض",
+                content: `
+                <div class="section">
+                متلازمة تكيس المبايض (PCOS) هي اضطراب هرموني مزمن يؤثر على وظيفة المبيض،
+                ويتميز بارتفاع مستويات الأندروجينات (هرمونات الذكورة) واضطراب عملية التبويض.
+                </div>
+
+                <div class="section">
+                <h3>🔬 ماذا يحدث داخل الجسم؟</h3>
+                <ul>
+                    <li>عدم نضج البويضات بشكل طبيعي</li>
+                    <li>تراكم جريبات صغيرة داخل المبيض</li>
+                    <li>اضطراب في الهرمونات المنظمة للدورة</li>
+                </ul>
+                </div>
+
+                <div class="section">
+                قد تؤثر الحالة على الدورة الشهرية، المظهر الخارجي، والقدرة الإنجابية.
+                </div>
+                `
+            },
+
+            causes: {
+                title: "⚙️ الأسباب المحتملة",
+                content: `
+                <div class="section">
+                لا يوجد سبب واحد محدد، لكن هناك عوامل رئيسية:
+                </div>
+
+                <div class="section">
+                <h3>📌 عوامل بيولوجية</h3>
+                <ul>
+                    <li>مقاومة الإنسولين → تؤدي لزيادة الأندروجينات</li>
+                    <li>خلل في الغدة النخامية</li>
+                    <li>اضطراب في محور الهرمونات (HPO Axis)</li>
+                </ul>
+                </div>
+
+                <div class="section">
+                <h3>🧬 عوامل وراثية</h3>
+                <ul>
+                    <li>وجود تاريخ عائلي يزيد احتمالية الإصابة</li>
+                </ul>
+                </div>
+                `
+            },
+
+            symptoms: {
+                title: "⚠️ الأعراض",
+                content: `
+                <div class="section">
+                تختلف الأعراض من شخص لآخر:
+                </div>
+
+                <ul>
+                    <li>عدم انتظام أو انقطاع الدورة الشهرية</li>
+                    <li>زيادة الشعر في الوجه والجسم (Hirsutism)</li>
+                    <li>حب الشباب المزمن</li>
+                    <li>زيادة الوزن خاصة في البطن</li>
+                    <li>تساقط الشعر بنمط ذكوري</li>
+                </ul>
+
+                <div class="section">
+                <h3>📌 ملاحظة</h3>
+                قد لا تظهر جميع الأعراض لدى كل المصابات.
+                </div>
+                `
+            },
+
+            prevention: {
+                title: "🛡️ طرق الوقاية",
+                content: `
+                <div class="section">
+                لا يمكن منع المرض بالكامل، لكن يمكن تقليل تأثيره:
+                </div>
+
+                <ul>
+                    <li>ممارسة الرياضة بانتظام</li>
+                    <li>تقليل السكريات والكربوهيدرات المكررة</li>
+                    <li>الحفاظ على وزن صحي</li>
+                    <li>النوم الجيد وتقليل التوتر</li>
+                </ul>
+
+                <div class="section">
+                تحسين نمط الحياة يساعد في تنظيم الهرمونات.
+                </div>
+                `
+            },
+
+            treatment: {
+                title: "💊 العلاج",
+                content: `
+                <div class="section">
+                يعتمد العلاج على الأعراض:
+                </div>
+
+                <ul>
+                    <li>حبوب منع الحمل لتنظيم الدورة</li>
+                    <li>Metformin لتحسين مقاومة الإنسولين</li>
+                    <li>أدوية تقليل الأندروجينات</li>
+                    <li>تحفيز الإباضة للراغبات بالحمل</li>
+                </ul>
+
+                <div class="section">
+                <h3>📌 مهم</h3>
+                العلاج يختلف من حالة لأخرى ويجب أن يكون بإشراف طبي.
+                </div>
+                `
+            },
+
+            diet: {
+                title: "🥗 النظام الغذائي",
+                content: `
+                <div class="section">
+                التغذية تلعب دورًا مهمًا في التحكم بالحالة:
+                </div>
+
+                <ul>
+                    <li>أطعمة منخفضة المؤشر الجلايسيمي (Low GI)</li>
+                    <li>الإكثار من الألياف (خضروات، حبوب كاملة)</li>
+                    <li>بروتينات صحية (سمك، دجاج، بقوليات)</li>
+                    <li>تقليل السكر والوجبات السريعة</li>
+                </ul>
+
+                <div class="section">
+                يساعد النظام الصحي على تقليل مقاومة الإنسولين.
+                </div>
+                `
+            },
+
+            fertility: {
+                title: "🤰 الحمل والخصوبة",
+                content: `
+                <div class="section">
+                قد تؤثر المتلازمة على التبويض لكنها لا تمنع الحمل:
+                </div>
+
+                <ul>
+                    <li>يمكن تنظيم التبويض بالأدوية</li>
+                    <li>إمكانية استخدام تقنيات مثل IVF</li>
+                    <li>نسبة كبيرة من النساء ينجحن في الحمل</li>
+                </ul>
+
+                <div class="section">
+                <h3>📌 نصيحة</h3>
+                المتابعة المبكرة مع الطبيب تزيد فرص الحمل.
+                </div>
+                `
+            }
+
+        };
+
+        document.getElementById("title").innerHTML = data[topic].title;
+        document.getElementById("content").innerHTML = data[topic].content;
+    </script>
+
+</body>
+
+</html>
